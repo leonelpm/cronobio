@@ -1,0 +1,226 @@
+/* ============================================================
+   theme.css — Tema Atom One Dark
+   Todas las variables de color viven aquí. Cualquier módulo
+   futuro debe usar estas variables y nunca colores fijos.
+   ============================================================ */
+
+:root {
+  /* --- Paleta base Atom One Dark --- */
+  --fondo-principal: #282c34; /* fondo general de la app        */
+  --fondo-panel:     #21252b; /* tarjetas, paneles, barras      */
+  --texto-principal: #abb2bf; /* texto normal                   */
+  --texto-tenue:     #5c6370; /* texto secundario, deshabilitado*/
+
+  --acento-azul:     #61afef;
+  --acento-verde:    #98c379;
+  --acento-morado:   #c678dd;
+  --acento-rojo:     #e06c75; /* también alertas                */
+  --acento-amarillo: #e5c07b;
+  --acento-cian:     #56b6c2;
+
+  /* --- Derivados de interfaz (construidos a partir de la paleta) --- */
+  --borde:          #3b4048; /* líneas divisorias sutiles        */
+  --fondo-hover:    #2c313a; /* estado hover de elementos        */
+  --fondo-activo:   #333a45; /* elemento seleccionado            */
+  --acento:         var(--acento-azul); /* acento primario global*/
+
+  /* --- Tipografía --- */
+  --fuente: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
+  --fuente-mono: "SFMono-Regular", "JetBrains Mono", "Fira Code",
+                 Consolas, monospace;
+
+  /* --- Escala de espaciado (mantiene el ritmo visual limpio) --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* --- Radios y sombras --- */
+  --radio:    10px;
+  --radio-sm: 6px;
+  --sombra:   0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================================
+   Reset ligero y estilos base
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--fondo-principal);
+  color: var(--texto-principal);
+  font-family: var(--fuente);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--sp-3) 0;
+  font-weight: 600;
+  color: #d7dae0; /* un poco más brillante que el texto normal */
+  line-height: 1.25;
+}
+
+h1 { font-size: 1.5rem;  }
+h2 { font-size: 1.2rem;  }
+h3 { font-size: 1.0rem;  }
+
+p { margin: 0 0 var(--sp-3) 0; }
+
+a {
+  color: var(--acento-azul);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code, kbd {
+  font-family: var(--fuente-mono);
+  font-size: 0.85em;
+  background: var(--fondo-panel);
+  padding: 2px 6px;
+  border-radius: var(--radio-sm);
+  color: var(--acento-cian);
+}
+
+/* Barra de desplazamiento discreta acorde al tema */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--borde);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--texto-tenue); }
+
+/* ============================================================
+   Componentes de interfaz reutilizables
+   ============================================================ */
+
+/* --- Botones --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-principal);
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-2) var(--sp-4);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+              color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--fondo-hover);
+  border-color: var(--texto-tenue);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--acento-azul);
+  border-color: var(--acento-azul);
+  color: #0f1115;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: #74bbf5;
+  border-color: #74bbf5;
+}
+
+.btn-icon {
+  padding: var(--sp-2);
+  justify-content: center;
+}
+
+/* --- Tarjetas / paneles --- */
+.panel {
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--sp-5);
+  box-shadow: var(--sombra);
+}
+
+/* --- Formularios --- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.campo label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.campo input,
+.campo select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3) var(--sp-3);
+  transition: border-color 0.15s ease;
+}
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--acento-azul);
+}
+
+/* --- Chips / etiquetas de estado --- */
+.chip {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--fondo-activo);
+  color: var(--texto-tenue);
+}
+
+/* --- Aviso / mensaje flotante (toast) --- */
+.toast {
+  position: fixed;
+  bottom: var(--sp-5);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento-verde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3) var(--sp-5);
+  box-shadow: var(--sombra);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1000;
+}
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.error { border-left-color: var(--acento-rojo); }

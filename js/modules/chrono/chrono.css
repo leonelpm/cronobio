@@ -1,0 +1,113 @@
+/* ============================================================
+   chrono.css — Estilos del módulo de cronobiología aplicada
+   Aislados: se cargan al montar y se quitan al desmontar.
+   ============================================================ */
+
+.chr-tenue { color: var(--texto-tenue); font-size: 0.88rem; }
+.chr-vacio { color: var(--texto-tenue); font-size: 0.9rem; padding: var(--sp-3) 0; }
+
+/* Formulario de registro */
+.chr-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-4);
+  margin: var(--sp-4) 0;
+}
+.chr-campo { display: flex; flex-direction: column; gap: var(--sp-2); }
+.chr-campo label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-tenue);
+}
+.chr-input {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3);
+  color-scheme: dark;
+}
+.chr-input:focus { outline: none; border-color: var(--acento-azul); }
+.chr-range-wrap { display: flex; align-items: center; gap: var(--sp-3); }
+.chr-range { flex: 1; accent-color: var(--acento-azul); }
+.chr-inten-val {
+  font-family: var(--fuente-mono);
+  font-size: 1rem;
+  color: #d7dae0;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Línea de tiempo */
+.chr-timeline { width: 100%; height: auto; display: block; border-radius: var(--radio-sm); }
+.chr-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin: var(--sp-3) 0 var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--borde);
+}
+.chr-leyenda-item {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: 0.8rem; color: var(--texto-tenue);
+}
+.chr-punto { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* Tarjetas por actividad */
+.chr-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-4);
+}
+.chr-card {
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento-azul);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-4);
+}
+.chr-atenuado { opacity: 0.55; }
+.chr-card-cab { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.chr-card-icono { font-size: 1.1rem; }
+.chr-card-titulo { font-weight: 600; font-size: 0.95rem; }
+.chr-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.chr-badge-insuficiente { background: rgba(92,99,112,0.25); color: var(--texto-tenue); }
+.chr-badge-baja  { background: rgba(224,108,117,0.18); color: var(--acento-rojo); }
+.chr-badge-media { background: rgba(229,192,123,0.18); color: var(--acento-amarillo); }
+.chr-badge-alta  { background: rgba(152,195,121,0.18); color: var(--acento-verde); }
+
+.chr-card-rango {
+  font-family: var(--fuente-mono);
+  font-size: 1.25rem;
+  color: #d7dae0;
+  margin-bottom: var(--sp-3);
+}
+
+/* Franja de 24 celdas (perfil por hora) */
+.chr-strip {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 1px;
+  height: 22px;
+  margin-bottom: var(--sp-2);
+}
+.chr-cell {
+  border-radius: 2px;
+  background: var(--fondo-panel);
+}
+.chr-cell-in { outline: 1px solid rgba(255,255,255,0.35); outline-offset: -1px; }
+
+.chr-card-sub { font-size: 0.8rem; }
+
+.chr-respaldo { border-left: 3px solid var(--acento-cian); }

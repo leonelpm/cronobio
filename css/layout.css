@@ -1,0 +1,269 @@
+/* ============================================================
+   layout.css — Estructura de la aplicación
+   Cabecera superior + barra lateral de navegación + área de
+   contenido donde cada módulo se monta.
+   ============================================================ */
+
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  height: 100vh;
+}
+
+/* --- Cabecera superior --- */
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-5);
+  height: 60px;
+  background: var(--fondo-panel);
+  border-bottom: 1px solid var(--borde);
+}
+.header .marca {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #d7dae0;
+}
+.header .marca .logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--acento-azul), var(--acento-morado));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.header .acciones {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Toggle de idioma */
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  overflow: hidden;
+}
+.lang-toggle button {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: var(--sp-2) var(--sp-3);
+  background: transparent;
+  color: var(--texto-tenue);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-toggle button.activo {
+  background: var(--acento-azul);
+  color: #0f1115;
+}
+
+/* --- Barra lateral --- */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--fondo-panel);
+  border-right: 1px solid var(--borde);
+  padding: var(--sp-4) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  overflow-y: auto;
+}
+.sidebar .nav-titulo {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-tenue);
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-radius: var(--radio-sm);
+  color: var(--texto-principal);
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: background 0.15s ease, color 0.15s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+.nav-item:hover { background: var(--fondo-hover); }
+.nav-item.activo {
+  background: var(--fondo-activo);
+  color: #fff;
+}
+.nav-item.activo .nav-icono { opacity: 1; }
+.nav-item .nav-icono {
+  width: 20px;
+  text-align: center;
+  opacity: 0.7;
+  font-size: 15px;
+}
+.sidebar .separador {
+  height: 1px;
+  background: var(--borde);
+  margin: var(--sp-3) var(--sp-2);
+}
+
+/* --- Área principal donde se monta cada módulo --- */
+.main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: var(--sp-6) var(--sp-7);
+}
+.main .contenido {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Encabezado de vista (título + descripción) */
+.vista-header {
+  margin-bottom: var(--sp-6);
+}
+.vista-header p { color: var(--texto-tenue); }
+
+/* Placeholder para módulos aún no construidos */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-7) var(--sp-5);
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-tenue);
+  gap: var(--sp-3);
+}
+.placeholder .icono-grande { font-size: 40px; opacity: 0.5; }
+
+/* Cuadrícula para grupos de campos en ajustes */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--sp-4);
+}
+
+/* Fila de acciones al pie de un formulario */
+.acciones-fila {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+/* --- Buscador de ciudad (Ajustes) --- */
+.geo-buscador { position: relative; margin-bottom: var(--sp-4); }
+.geo-buscador label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--sp-2);
+}
+.geo-buscador input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3);
+}
+.geo-buscador input:focus { outline: none; border-color: var(--acento-azul); }
+
+.geo-resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--sp-2);
+}
+.geo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: var(--sp-3);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.geo-item:hover { background: var(--fondo-hover); border-color: var(--acento-azul); }
+.geo-item-nombre { color: var(--texto-principal); font-size: 0.92rem; }
+.geo-item-coord {
+  color: var(--texto-tenue);
+  font-size: 0.78rem;
+  font-family: var(--fuente-mono);
+}
+.geo-cargando, .geo-vacio {
+  padding: var(--sp-3);
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+.geo-separador {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--texto-tenue);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: var(--sp-4) 0;
+}
+.geo-separador::before,
+.geo-separador::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--borde);
+}
+.geo-separador span { padding: 0 var(--sp-3); }
+
+/* --- Responsivo: colapsa la barra lateral en pantallas chicas --- */
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main";
+  }
+  .sidebar {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    width: 240px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    z-index: 50;
+  }
+  .sidebar.abierta { transform: translateX(0); }
+  .main { padding: var(--sp-5) var(--sp-4); }
+  .grid-2 { grid-template-columns: 1fr; }
+}

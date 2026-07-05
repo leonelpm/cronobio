@@ -1,0 +1,157 @@
+/* ============================================================
+   space.css — Estilos del módulo de clima espacial
+   Aislados: se cargan al montar y se quitan al desmontar.
+   ============================================================ */
+
+.sp-tenue { color: var(--texto-tenue); font-size: 0.88rem; }
+.sp-info {
+  margin-top: var(--sp-3);
+  font-family: var(--fuente-mono);
+  font-size: 0.82rem;
+  color: var(--texto-tenue);
+}
+
+.sp-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+.sp-cab h2 { margin: 0; }
+.sp-chip-tormenta {
+  background: rgba(224, 108, 117, 0.18);
+  color: var(--acento-rojo);
+}
+.sp-leyenda {
+  margin-top: var(--sp-3);
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+/* Bloques de gráfica */
+.sp-grafica-bloque { margin-top: var(--sp-4); }
+.sp-grafica-bloque h3 { margin: 0 0 var(--sp-1) 0; }
+.grafica { width: 100%; height: auto; display: block; }
+
+/* Fulguraciones */
+.sp-flares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-2);
+}
+.sp-flare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+}
+.sp-flare-clase { font-family: var(--fuente-mono); font-weight: 600; font-size: 0.95rem; }
+.sp-flare-hora { font-family: var(--fuente-mono); font-size: 0.8rem; color: var(--texto-tenue); }
+
+/* Formularios */
+.sp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+  margin: var(--sp-4) 0;
+}
+.sp-campo { display: flex; flex-direction: column; gap: var(--sp-2); }
+.sp-campo label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-tenue);
+}
+.sp-input {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3);
+  color-scheme: dark;
+}
+.sp-input:focus { outline: none; border-color: var(--acento-azul); }
+
+/* Motor de correlación */
+.sp-analisis { margin-top: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-4); }
+.sp-vacio, .sp-mejor { color: var(--texto-tenue); font-size: 0.9rem; padding: var(--sp-3) 0; }
+.sp-mejor { color: var(--texto-principal); }
+.sp-card {
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: var(--sp-4) var(--sp-5);
+}
+.sp-card-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.sp-card-cab h4 { margin: 0; font-size: 0.95rem; }
+.sp-card-sub { color: var(--texto-tenue); font-size: 0.85rem; margin-bottom: var(--sp-3); }
+.sp-atenuado { opacity: 0.5; }
+
+.sp-badge {
+  font-size: 0.72rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.sp-badge-insuficiente { background: rgba(92,99,112,0.25); color: var(--texto-tenue); }
+.sp-badge-baja  { background: rgba(224,108,117,0.18); color: var(--acento-rojo); }
+.sp-badge-media { background: rgba(229,192,123,0.18); color: var(--acento-amarillo); }
+.sp-badge-alta  { background: rgba(152,195,121,0.18); color: var(--acento-verde); }
+
+.sp-rho-row { display: flex; align-items: center; gap: var(--sp-5); }
+.sp-rho {
+  font-family: var(--fuente-mono);
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--acento-morado);
+  line-height: 1;
+}
+
+.sp-lags { display: flex; flex-direction: column; gap: 4px; }
+.sp-lag {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radio-sm);
+  border: 1px solid transparent;
+}
+.sp-lag-nombre { font-size: 0.88rem; }
+.sp-lag-rho {
+  font-family: var(--fuente-mono);
+  font-size: 1rem;
+  color: #d7dae0;
+  min-width: 56px;
+  text-align: right;
+}
+.sp-lag-n {
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  color: var(--texto-tenue);
+  min-width: 48px;
+  text-align: right;
+}
+.sp-lag-mejor { background: rgba(198,120,221,0.10); border-color: var(--acento-morado); }
+
+.sp-disclaimer {
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+  font-style: italic;
+  border-left: 2px solid var(--borde);
+  padding-left: var(--sp-3);
+}

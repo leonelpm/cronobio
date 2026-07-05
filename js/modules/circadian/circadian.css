@@ -1,0 +1,157 @@
+/* ============================================================
+   circadian.css — Estilos del módulo circadiano
+   Aislados: se cargan al montar el módulo y se quitan al salir.
+   Usan las variables del tema global (theme.css).
+   ============================================================ */
+
+/* --- Controles superiores --- */
+.circ-controles {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+  flex-wrap: wrap;
+}
+.circ-controles input[type="date"] {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-2) var(--sp-3);
+  color-scheme: dark; /* selector de fecha acorde al tema oscuro */
+}
+.circ-controles .chip { margin-left: auto; }
+
+/* --- Línea de tiempo --- */
+.circ-timeline {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radio-sm);
+}
+
+.circ-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--borde);
+}
+.circ-leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+/* Punto de color reutilizable */
+.circ-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Panel de datos clave --- */
+.circ-panel-datos { margin-top: 20px; }
+.circ-datos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-4);
+}
+.circ-dato {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3) var(--sp-4);
+}
+.circ-dato-label {
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+}
+.circ-dato-valor {
+  margin-left: auto;
+  font-family: var(--fuente-mono);
+  font-size: 1.05rem;
+  color: #d7dae0;
+}
+
+/* --- Crepúsculos --- */
+.circ-crep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-4);
+}
+.circ-crep {
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-3) var(--sp-4);
+}
+.circ-crep-cab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.9rem;
+  margin-bottom: var(--sp-2);
+}
+.circ-crep-horas {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fuente-mono);
+  font-size: 0.95rem;
+  color: #d7dae0;
+}
+.circ-mini {
+  font-family: var(--fuente);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-tenue);
+  margin-right: 4px;
+}
+
+/* --- Ventanas de luz --- */
+.circ-vent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-4);
+}
+.circ-vent {
+  background: var(--fondo-principal);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--acento-azul);
+  border-radius: var(--radio-sm);
+  padding: var(--sp-4);
+}
+.circ-vent-rango {
+  font-family: var(--fuente-mono);
+  font-size: 1.1rem;
+  color: #d7dae0;
+  margin-bottom: var(--sp-1);
+}
+.circ-vent-titulo {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.circ-vent-desc {
+  font-size: 0.82rem;
+  color: var(--texto-tenue);
+}
+
+/* --- Estados de carga / cálculo --- */
+.circ-cargando {
+  padding: var(--sp-6);
+  text-align: center;
+  color: var(--texto-tenue);
+}
